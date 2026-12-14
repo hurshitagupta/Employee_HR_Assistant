@@ -1,4 +1,4 @@
-from grounded_knowledge.grounded_knowledge import answer_question
+from deployment_and_evaluation.scoring import score_response
 
 EVALUATION_CASES = [
     # Annual Leave
@@ -174,14 +174,11 @@ EVALUATION_CASES = [
 def evaluate_case(case):
     response = answer_question(case["question"])
 
-    if case["should_refuse"]:
-        passed = response.refused is True
-
-    else:
-        passed = (
-            response.refused is False
-            and case["expected"].lower() in response.answer.lower()
-        )
+    passed = score_response(
+        case,
+        response.answer,
+        response.refused
+    )
 
     return {
         "question": case["question"],
@@ -190,7 +187,6 @@ def evaluate_case(case):
         "refused": response.refused,
         "passed": passed,
     }
-
 
 def run_evaluation():
     results = []

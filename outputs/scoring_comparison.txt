@@ -1,0 +1,19 @@
+
+=== EVALUATOR REGRESSION ANALYSIS ===
+
+Case 01: Original=PASS | Improved=PASS
+Case 02: Original=FAIL | Improved=PASS
+Case 03: Original=FAIL | Improved=PASS
+Case 04: Original=FAIL | Improved=PASS
+Case 05: Original=FAIL | Improved=PASS
+Case 06: Original=FAIL | Improved=PASS
+Case 07: Original=FAIL | Improved=PASS
+Case 08: Original=PASS | Improved=PASS
+Case 09: Original=PASS | Improved=PASS
+Case 10: Original=PASS | Improved=PASS
+
+=== COMPARISON SUMMARY ===
+Total regression cases: 10
+Original scorer accuracy: 40.00%
+Improved scorer accuracy: 100.00%
+Improvement: 60.00 percentage points
